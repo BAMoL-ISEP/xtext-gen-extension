@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel"
+    modelDirectory="/test/src-gen" creationIcons="false" editDirectory="/test.edit/src-gen"
+    editorDirectory="/test.editor/src-gen" modelPluginID="test" modelName="Test" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    codeFormatting="true" importerID="org.eclipse.emf.importer.ecore" complianceLevel="5.0"
+    copyrightFields="false" operationReflection="true" importOrganizing="true">
+  <foreignModel>test.ecore</foreignModel>
+  <testsDirectory xsi:nil="true"/>
+  <genPackages prefix="Test" disposableProviderFactory="true" ecorePackage="test.ecore#/">
+    <genClasses ecoreClass="test.ecore#//Model">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//Model/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//Model/actor"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//Model/subject"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//Model/association"/>
+    </genClasses>
+    <genClasses ecoreClass="test.ecore#//Actor">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//Actor/name"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//Actor/association"/>
+    </genClasses>
+    <genClasses ecoreClass="test.ecore#//Subject">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//Subject/name"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//Subject/usecase"/>
+    </genClasses>
+    <genClasses ecoreClass="test.ecore#//Association">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//Association/name"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//Association/actor"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//Association/usecase"/>
+    </genClasses>
+    <genClasses ecoreClass="test.ecore#//UseCase">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//UseCase/name"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//UseCase/description"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//UseCase/association"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//UseCase/extends"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//UseCase/includes"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//UseCase/include"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//UseCase/extend"/>
+    </genClasses>
+    <genClasses ecoreClass="test.ecore#//Extend">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//Extend/extendedCase"/>
+    </genClasses>
+    <genClasses ecoreClass="test.ecore#//Include">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference test.ecore#//Include/addition"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>
