@@ -1,3 +1,4 @@
+import org.bamol.ecore.createEPackageInfosFromGenModel
 import org.eclipse.emf.common.util.URI
 import org.eclipse.emf.ecore.EClass
 import org.eclipse.emf.ecore.EPackage
@@ -15,12 +16,14 @@ const val languageName: String = "pt.isep.atb.Ucusdsl"
 const val baseName: String = "ucusdsl"
 const val fileExtension: String = "ucus"
 
-fun main() {
+fun main() {/*
     val config = createProjectConfig()
     val projectsCreator = CliProjectsCreator()
 
     projectsCreator.lineDelimiter = config.lineDelimiter
-    projectsCreator.createProjects(config)
+    projectsCreator.createProjects(config)*/
+    val list = createEPackageInfosFromGenModel(URI.createFileURI("model/test.genmodel"))
+    print(list)
 }
 
 fun setEcore(config: WizardConfiguration) {
@@ -52,7 +55,7 @@ fun createProjectConfig(): WizardConfiguration {
     config.preferredBuildSystem = BuildSystem.GRADLE
     config.sourceLayout = SourceLayout.MAVEN
     config.projectLayout = ProjectLayout.HIERARCHICAL
-    config.languageServer = LanguageServer.FATJAR
+    config.languageServer = LanguageServer.NONE
     config.javaVersion = JavaVersion.JAVA11
     config.junitVersion = JUnitVersion.JUNIT_5
     config.encoding = Charsets.UTF_8

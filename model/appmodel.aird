@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description">
+  <viewpoint:DAnalysis uid="_TE7hQHFrEeycJd6OiZaO8g" selectedViews="_TH9nIHFrEeycJd6OiZaO8g" version="14.3.1.202003261200">
+    <semanticResources>appmodel.ecore</semanticResources>
+    <semanticResources>appmodel.emf</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.sml/model/sml.genmodel</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.sml/model/sml.ecore</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.uiml/model/uiml.genmodel</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.bml/model/bml.genmodel</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.mef/model/mef.genmodel</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.mef/model/mef.ecore</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.bml/model/bml.ecore</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.qml/model/qml.genmodel</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.qml/model/qml.ecore</semanticResources>
+    <semanticResources>platform:/resource/org.omnia.model.uiml/model/uiml.ecore</semanticResources>
+    <semanticResources>http://omnia.org/bml</semanticResources>
+    <semanticResources>../build.properties</semanticResources>
+    <semanticResources>../plugin.properties</semanticResources>
+    <semanticResources>../plugin.xml</semanticResources>
+    <semanticResources>../pom.xml</semanticResources>
+    <semanticResources>primitives2.xmi</semanticResources>
+    <ownedViews xmi:type="viewpoint:DView" uid="_TH9nIHFrEeycJd6OiZaO8g">
+      <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']"/>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_TIP7AHFrEeycJd6OiZaO8g" name="appmodel" repPath="#_TIM3sHFrEeycJd6OiZaO8g" changeId="ae0658f8-18df-4881-aae7-bd9f43d47d2b">
+        <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
+        <target xmi:type="ecore:EPackage" href="appmodel.ecore#/"/>
+      </ownedRepresentationDescriptors>
+    </ownedViews>
+  </viewpoint:DAnalysis>
+  <diagram:DSemanticDiagram uid="_TIM3sHFrEeycJd6OiZaO8g">
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_TIQiEHFrEeycJd6OiZaO8g" source="GMF_DIAGRAMS">
+      <data xmi:type="notation:Diagram" xmi:id="_TIQiEXFrEeycJd6OiZaO8g" type="Sirius" element="_TIM3sHFrEeycJd6OiZaO8g" measurementUnit="Pixel">
+        <styles xmi:type="notation:DiagramStyle" xmi:id="_TIQiEnFrEeycJd6OiZaO8g"/>
+      </data>
+    </ownedAnnotationEntries>
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_TIWosHFrEeycJd6OiZaO8g" source="DANNOTATION_CUSTOMIZATION_KEY">
+      <data xmi:type="diagram:ComputedStyleDescriptionRegistry" uid="_TIWosXFrEeycJd6OiZaO8g"/>
+    </ownedAnnotationEntries>
+    <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']"/>
+    <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_TIOs4HFrEeycJd6OiZaO8g"/>
+    <activatedLayers xmi:type="description_1:Layer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@defaultLayer"/>
+    <activatedLayers xmi:type="description_1:AdditionalLayer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@additionalLayers[name='Package']"/>
+    <activatedLayers xmi:type="description_1:AdditionalLayer" href="platform:/plugin/org.eclipse.emf.ecoretools.design/description/ecore.odesign#//@ownedViewpoints[name='Design']/@ownedRepresentations[name='Entities']/@additionalLayers[name='Validation']"/>
+    <target xmi:type="ecore:EPackage" href="appmodel.ecore#/"/>
+  </diagram:DSemanticDiagram>
+</xmi:XMI>
