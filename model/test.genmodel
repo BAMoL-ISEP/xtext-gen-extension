@@ -7,7 +7,7 @@
     copyrightFields="false" operationReflection="true" importOrganizing="true">
   <foreignModel>test.ecore</foreignModel>
   <testsDirectory xsi:nil="true"/>
-  <genPackages prefix="Test" disposableProviderFactory="true" ecorePackage="test.ecore#/">
+  <genPackages prefix="Test" disposableProviderFactory="true" ecorePackage="model/test.ecore#/">
     <genClasses ecoreClass="test.ecore#//Model">
       <genFeatures createChild="false" ecoreFeature="ecore:EAttribute test.ecore#//Model/name"/>
       <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference test.ecore#//Model/actor"/>
