@@ -1,7 +1,7 @@
-package org.bamol.dsl.ecore
+package org.bamol.dsl.gen.ecore
 
-import com.google.common.collect.Lists
 import com.google.common.collect.Maps
+import com.google.common.collect.Sets
 import org.eclipse.emf.codegen.ecore.genmodel.GenModel
 import org.eclipse.emf.codegen.ecore.genmodel.GenModelPackage
 import org.eclipse.emf.codegen.ecore.genmodel.GenPackage
@@ -14,6 +14,7 @@ import org.eclipse.emf.ecore.resource.ResourceSet
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl
 import org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl
 import org.eclipse.xtext.xtext.wizard.EPackageInfo
+import java.io.File
 
 private const val PATH_TO_ECORE_ECORE = "org.eclipse.emf.ecore/model/Ecore.ecore"
 
@@ -27,7 +28,7 @@ object EPackageInfoLoader {
    * @param name The name of the [EPackageInfo] to look for.
    * @return The [EPackageInfo] with the given name or `null` if not found.
    */
-  fun findEPackageInfoByName(infos: List<EPackageInfo>, name: String): EPackageInfo? {
+  fun findEPackageInfoByName(infos: Set<EPackageInfo>, name: String): EPackageInfo? {
     for (info in infos) {
       if (info.ePackage.name == name) {
         return info
@@ -60,20 +61,20 @@ object EPackageInfoLoader {
    * and the related .ecore file should be in the root, this is to prevent a bug
    * that the .ecore file is not found.
    *
-   * @param genModelURI The URI of the GenModel to load.
+   * @param genModel The genmodel file to load.
    * @return A list of [EPackageInfo] loaded.
    */
-  fun createEPackageInfosFromGenModel(genModelURI: URI): List<EPackageInfo> {
+  fun createEPackageInfosFromGenModel(genModel: File): Set<EPackageInfo> {
     val resourceSet: ResourceSet = createResourceSet()
+    val genModelURI = URI.createFileURI(genModel.absolutePath)
     val resource = resourceSet.getResource(genModelURI, true)
-    val ePackageInfos: MutableList<EPackageInfo> = Lists.newArrayList()
+    val ePackageInfos: MutableSet<EPackageInfo> = Sets.newHashSet()
     val i = resource.allContents
     while (i.hasNext()) {
       val next = i.next()
       if (next is GenPackage) {
         val genPackage: GenPackage = next
         val ePackage: EPackage = genPackage.ecorePackage
-        println(ePackage.eClassifiers)
         val importURI: URI = if (ePackage.eResource() == null) {
           URI.createURI(ePackage.nsURI)
         } else {

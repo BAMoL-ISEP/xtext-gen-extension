@@ -1,3 +1,6 @@
-
 rootProject.name = 'xtext-extension-creator'
+
+include 'bamol-ecore'
+include 'bamol-xtext'
+include 'bamol-main'
 
