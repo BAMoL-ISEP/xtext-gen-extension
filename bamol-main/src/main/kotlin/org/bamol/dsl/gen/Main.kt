@@ -15,8 +15,7 @@ fun main() {
 
     val config = XtextConfiguration(
         File("../."), "org.xtext.example.fowlerdsl.StateMachine",
-        "statemachine", "ucus", packageInfos, defaultPackage, rootElement
-    )
+        "statemachine", "sm", packageInfos, defaultPackage, rootElement)
 
     ProjectCreator.create(config)
 }

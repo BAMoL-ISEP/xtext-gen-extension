@@ -16,9 +16,10 @@ import org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl
 import org.eclipse.xtext.xtext.wizard.EPackageInfo
 import java.io.File
 
-private const val PATH_TO_ECORE_ECORE = "org.eclipse.emf.ecore/model/Ecore.ecore"
 
 object EPackageInfoLoader {
+
+  private const val PATH_TO_ECORE_ECORE = "org.eclipse.emf.ecore/model/Ecore.ecore"
 
   /**
    * Find the EPackageInfo given a name. This function is usually used to
