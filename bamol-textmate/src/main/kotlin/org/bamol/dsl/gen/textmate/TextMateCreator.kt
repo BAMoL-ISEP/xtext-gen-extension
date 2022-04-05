@@ -31,8 +31,9 @@ object TextMateCreator {
      *
      * @param xtextFile The xtext input file.
      * @param fileExtension The file extension of the dsl.
+     * @return The Textmate file created.
      */
-    fun create(xtextFile: File, fileExtension: String): String{
+    fun create(xtextFile: File, fileExtension: String): String {
         val grammar = GrammarLoader.load(xtextFile)
         val grammarInfo = GrammarInfo.fromGrammar(grammar, fileExtension)
 
