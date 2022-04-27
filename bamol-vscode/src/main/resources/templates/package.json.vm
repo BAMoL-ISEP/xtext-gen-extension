@@ -26,7 +26,7 @@
             #end
           #end
         ],
-        "configuration": "./language-configuration.json.vm"
+        "configuration": "./language-configuration.json"
       }
     ],
     "grammars": [

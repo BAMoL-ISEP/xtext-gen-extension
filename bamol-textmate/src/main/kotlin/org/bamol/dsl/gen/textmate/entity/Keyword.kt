@@ -6,8 +6,4 @@ package org.bamol.dsl.gen.textmate.entity
  * @param match The regex of the keyword
  * @param type The [KeywordType] of the type.
  */
-class Keyword (val match: String, val type: KeywordType) {
-    override fun toString(): String {
-        return "[match: $match, type: $type]"
-    }
-}
+data class Keyword (val match: String, val type: KeywordType)

@@ -68,7 +68,7 @@ data class GrammarInfo(
             val keywordHelper = KeywordHelper(grammar, false, GrammarAccessExtensions())
             for (keyword in keywordHelper.allKeywords) {
                 if (KeywordType.SUPPORT_CLASS.regex.matches(keyword)) {
-                    keywords.add(Keyword(keyword, KeywordType.SUPPORT_CLASS))
+                    keywords.add(Keyword("\\\\b$keyword\\\\b", KeywordType.SUPPORT_CLASS))
                 } else if (KeywordType.CONSTANT_LANGUAGE.regex.matches(keyword)) {
                     keywords.add(Keyword(keyword, KeywordType.CONSTANT_LANGUAGE))
                 }

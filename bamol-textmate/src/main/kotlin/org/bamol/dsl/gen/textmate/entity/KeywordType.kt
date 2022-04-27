@@ -7,6 +7,6 @@ package org.bamol.dsl.gen.textmate.entity
  * @param regex The regex of the type of the keyword
  */
 enum class KeywordType (val value: String, val regex: Regex) {
-    SUPPORT_CLASS("support.class", Regex("^[a-zA-Z0-9_]*\$")),
-    CONSTANT_LANGUAGE("constant.language", Regex(".+"))
+    SUPPORT_CLASS("support.class", Regex("^\\w*\$")),
+    CONSTANT_LANGUAGE("constant.language", Regex("[^()]+"))
 }
