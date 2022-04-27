@@ -1,7 +1,15 @@
 {
 	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
 	"name": "$grammar.name",
-	"scopeName": "source.$grammar.fileExtension",
+    "fileTypes": [
+        #foreach($extension in $grammar.fileExtensions)
+            $extension
+            #if ($foreach.count != $grammar.fileExtensions.size())
+                ,
+            #end
+        #end
+    ],
+	"scopeName": "source.$grammar.name",
 	"patterns": [
         #if ($grammar.comment.line or ($grammar.comment.blockStart and $grammar.comment.blockEnd))
         {

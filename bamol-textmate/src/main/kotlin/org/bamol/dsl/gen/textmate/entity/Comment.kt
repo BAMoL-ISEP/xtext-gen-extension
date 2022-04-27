@@ -13,7 +13,7 @@ import org.eclipse.xtext.UntilToken
  * @param blockStart The literal for the start of a multiple line comment.
  * @param blockEnd The literal for the end of a multiple line comment.
  */
-class Comment(val line: String?, val blockStart: String?, val blockEnd: String?) {
+data class Comment(val line: String?, val blockStart: String?, val blockEnd: String?) {
     companion object {
 
         private const val SINGLE_LINE_COMMENT_TERMINAL_RULE = "SL_COMMENT"

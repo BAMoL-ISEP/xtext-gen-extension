@@ -7,4 +7,5 @@ dependencies {
     implementation project(":bamol-ecore")
     implementation project(":bamol-xtext")
     implementation project(":bamol-textmate")
+    implementation project(":bamol-vscode")
 }

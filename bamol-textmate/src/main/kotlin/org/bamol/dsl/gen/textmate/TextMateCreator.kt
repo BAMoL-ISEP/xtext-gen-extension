@@ -7,6 +7,7 @@ import org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
 import org.bamol.dsl.gen.textmate.entity.GrammarInfo
 import org.bamol.dsl.gen.textmate.util.GrammarLoader
 import org.bamol.dsl.gen.textmate.util.Utils
+import org.eclipse.xtext.Grammar
 import java.io.File
 import java.io.StringWriter
 
@@ -27,15 +28,14 @@ object TextMateCreator {
     }
 
     /**
-     * Creates the TextMate file from the given Xtext file.
+     * Creates the TextMate file from the given the Xtext grammar.
      *
-     * @param xtextFile The xtext input file.
-     * @param fileExtension The file extension of the dsl.
+     * @param grammar The [Grammar] of the Xtext language.
+     * @param fileExtensions The file extensions of the dsl.
      * @return The Textmate file created.
      */
-    fun create(xtextFile: File, fileExtension: String): String {
-        val grammar = GrammarLoader.load(xtextFile)
-        val grammarInfo = GrammarInfo.fromGrammar(grammar, fileExtension)
+    fun create(grammar: Grammar, fileExtensions: Iterable<String>): String {
+        val grammarInfo = GrammarInfo.fromGrammar(grammar, fileExtensions)
 
         // Preparing the context for the template.
         val context = VelocityContext()
@@ -49,6 +49,18 @@ object TextMateCreator {
         template.merge(context, writer)
 
         return Utils.prettifyTextMateResult(writer.toString())
+    }
+
+    /**
+     * Creates the TextMate file from the given Xtext file.
+     *
+     * @param xtextFile The xtext input file.
+     * @param fileExtensions The file extensions of the dsl.
+     * @return The Textmate file created.
+     */
+    fun create(xtextFile: File, fileExtensions: Iterable<String>): String {
+        val grammar = GrammarLoader.load(xtextFile)
+        return create(grammar, fileExtensions)
     }
 
 }

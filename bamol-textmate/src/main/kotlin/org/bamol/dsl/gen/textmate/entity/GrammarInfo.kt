@@ -9,15 +9,15 @@ import org.eclipse.xtext.xtext.generator.parser.antlr.KeywordHelper
  * The grammar information needed to create a Textmate file for a dsl
  *
  * @param name The name of the dsl.
- * @param fileExtension The file extension of the dsl.
+ * @param fileExtensions The file extension of the dsl.
  * @param keywords The list of [Keyword] in the dsl.
  * @param operations TODO what to do with this.
  * @param regularExpressions TODO what to do with this
  * @param comment The information regarding comments in the dsl.
  */
-class GrammarInfo(
+data class GrammarInfo(
     val name: String,
-    val fileExtension: String,
+    val fileExtensions: Iterable<String>,
     val keywords: MutableList<Keyword>,
     val operations: MutableList<String>,
     val regularExpressions: MutableList<String>,
@@ -31,7 +31,7 @@ class GrammarInfo(
          *
          * @return the instance created.
          */
-        fun fromGrammar(grammar: Grammar, fileExtension: String): GrammarInfo {
+        fun fromGrammar(grammar: Grammar, fileExtensions: Iterable<String>): GrammarInfo {
             val name = nameFromGrammar(grammar)
             val keywords = keywordsFromGrammar(grammar)
             val operations = operationsFromGrammar(grammar)
@@ -39,7 +39,7 @@ class GrammarInfo(
 
             return GrammarInfo(
                 name,
-                fileExtension,
+                fileExtensions,
                 keywords,
                 operations,
                 Lists.newArrayList(),
@@ -54,7 +54,7 @@ class GrammarInfo(
          * @return The name obtained.
          */
         private fun nameFromGrammar(grammar: Grammar): String {
-            return grammar.name.split(".").last()
+            return grammar.name.split(".").last().lowercase()
         }
 
         /**

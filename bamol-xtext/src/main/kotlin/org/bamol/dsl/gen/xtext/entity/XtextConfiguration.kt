@@ -12,7 +12,7 @@ import java.io.File
  * @param targetDirectory The directory where the projects are going to be created.
  * @param languageName The language name.
  * @param baseName The base name of the project.
- * @param fileExtension The file extension of the dsl.
+ * @param fileExtensions The file extensions of the dsl.
  * @param packageInfos The set of [EPackageInfo] for the ecore configuration.
  * @param defaultPackage The default [EPackageInfo] for the ecore configuration.
  * @param rootElementClass The [root element class][EClass] for the ecore configuration.
@@ -23,7 +23,7 @@ class XtextConfiguration(
     private val targetDirectory: File,
     private val languageName: String,
     private val baseName: String,
-    private val fileExtension: String,
+    private val fileExtensions: Iterable<String>,
     private val packageInfos: Set<EPackageInfo>,
     private val defaultPackage: EPackageInfo,
     private val rootElementClass: EClass
@@ -59,7 +59,7 @@ class XtextConfiguration(
 
         // Configuring the language
         config.language.name = languageName
-        config.language.fileExtensions = LanguageDescriptor.FileExtensions.fromString(fileExtension)
+        config.language.fileExtensions = LanguageDescriptor.FileExtensions(fileExtensions)
 
         // Configuring the ecore2xtext
         config.ecore2Xtext.ePackageInfos.addAll(packageInfos)
