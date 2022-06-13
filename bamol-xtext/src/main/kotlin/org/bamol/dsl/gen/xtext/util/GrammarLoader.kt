@@ -1,4 +1,4 @@
-package org.bamol.dsl.gen.textmate.util
+package org.bamol.dsl.gen.xtext.util
 
 import org.eclipse.emf.common.util.URI
 import org.eclipse.emf.ecore.resource.Resource

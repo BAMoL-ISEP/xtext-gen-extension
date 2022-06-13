@@ -5,10 +5,8 @@ import org.apache.velocity.app.VelocityEngine
 import org.apache.velocity.runtime.RuntimeConstants
 import org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
 import org.bamol.dsl.gen.textmate.entity.GrammarInfo
-import org.bamol.dsl.gen.textmate.util.GrammarLoader
 import org.bamol.dsl.gen.textmate.util.Utils
 import org.eclipse.xtext.Grammar
-import java.io.File
 import java.io.StringWriter
 
 /**
@@ -50,17 +48,4 @@ object TextMateCreator {
 
         return Utils.prettifyTextMateResult(writer.toString())
     }
-
-    /**
-     * Creates the TextMate file from the given Xtext file.
-     *
-     * @param xtextFile The xtext input file.
-     * @param fileExtensions The file extensions of the dsl.
-     * @return The Textmate file created.
-     */
-    fun create(xtextFile: File, fileExtensions: Iterable<String>): String {
-        val grammar = GrammarLoader.load(xtextFile)
-        return create(grammar, fileExtensions)
-    }
-
 }

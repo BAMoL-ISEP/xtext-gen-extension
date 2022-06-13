@@ -1,6 +1,5 @@
 package org.bamol.dsl.gen.ecore
 
-import com.google.common.collect.Maps
 import com.google.common.collect.Sets
 import org.eclipse.emf.codegen.ecore.genmodel.GenModel
 import org.eclipse.emf.codegen.ecore.genmodel.GenModelPackage
@@ -8,8 +7,6 @@ import org.eclipse.emf.codegen.ecore.genmodel.GenPackage
 import org.eclipse.emf.common.util.URI
 import org.eclipse.emf.ecore.EClass
 import org.eclipse.emf.ecore.EPackage
-import org.eclipse.emf.ecore.EcorePackage
-import org.eclipse.emf.ecore.resource.Resource
 import org.eclipse.emf.ecore.resource.ResourceSet
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl
 import org.eclipse.emf.ecore.xmi.impl.EcoreResourceFactoryImpl
@@ -18,8 +15,6 @@ import java.io.File
 
 
 object EPackageInfoLoader {
-
-  private const val PATH_TO_ECORE_ECORE = "org.eclipse.emf.ecore/model/Ecore.ecore"
 
   /**
    * Find the EPackageInfo given a name. This function is usually used to
@@ -95,8 +90,6 @@ object EPackageInfoLoader {
 
   private fun createResourceSet(): ResourceSet {
     val resourceSet = ResourceSetImpl()
-    val ecorePackageResource = EcorePackage.eINSTANCE.eResource()
-    val uriResourceMap: HashMap<URI, Resource> = Maps.newHashMap()
     val ecoreFactory = EcoreResourceFactoryImpl()
 
     val registry = resourceSet.resourceFactoryRegistry
@@ -104,13 +97,8 @@ object EPackageInfoLoader {
     map["ecore"] = ecoreFactory
     map["genmodel"] = ecoreFactory
 
+    //Inits the GenModelPackage
     GenModelPackage.eINSTANCE
-
-    uriResourceMap[URI.createPlatformResourceURI(PATH_TO_ECORE_ECORE, true)] =
-        ecorePackageResource
-    uriResourceMap[URI.createPlatformPluginURI(PATH_TO_ECORE_ECORE, true)] =
-        ecorePackageResource
-    resourceSet.uriResourceMap = uriResourceMap
     return resourceSet
   }
 }
