@@ -47,7 +47,7 @@ class ExtensionProjectGenerator(
         generatorPackageJson(languageName, languageId)
         generatorConfigurationJson()
         generateTextMateLanguage(languageId)
-        generateExtensionJs(languageName)
+        generateExtensionJs(languageName, languageId)
         generateLaunchJson()
     }
 
@@ -98,10 +98,11 @@ class ExtensionProjectGenerator(
     /**
      * Generates the "extension.js" file.
      * @param languageName The name of the language.
+     * @param languageId The id of the language.
      */
-    private fun generateExtensionJs(languageName: String) {
+    private fun generateExtensionJs(languageName: String, languageId: String) {
         val context = VelocityContext()
-        context.put("extensions", fileExtensions)
+        context.put("extensions", fileExtensions + languageId)
         context.put("name", languageName)
         context.put("serverFile", languageServerFile.name)
 

@@ -1,6 +1,7 @@
 package org.bamol.dsl.gen.textmate.entity
 
 import com.google.common.collect.Lists
+import org.bamol.dsl.gen.textmate.util.Utils
 import org.eclipse.xtext.Grammar
 import org.eclipse.xtext.xtext.generator.grammarAccess.GrammarAccessExtensions
 import org.eclipse.xtext.xtext.generator.parser.antlr.KeywordHelper
@@ -67,10 +68,11 @@ data class GrammarInfo(
             val keywords: MutableList<Keyword> = Lists.newArrayList()
             val keywordHelper = KeywordHelper(grammar, false, GrammarAccessExtensions())
             for (keyword in keywordHelper.allKeywords) {
+                val escapedKeyword = Utils.escapeMetaCharacters(keyword)
                 if (KeywordType.SUPPORT_CLASS.regex.matches(keyword)) {
-                    keywords.add(Keyword("\\\\b$keyword\\\\b", KeywordType.SUPPORT_CLASS))
+                    keywords.add(Keyword("\\\\b$escapedKeyword\\\\b", KeywordType.SUPPORT_CLASS))
                 } else if (KeywordType.CONSTANT_LANGUAGE.regex.matches(keyword)) {
-                    keywords.add(Keyword(keyword, KeywordType.CONSTANT_LANGUAGE))
+                    keywords.add(Keyword(escapedKeyword, KeywordType.CONSTANT_LANGUAGE))
                 }
             }
 
